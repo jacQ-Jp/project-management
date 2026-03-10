@@ -1,0 +1,224 @@
+@extends('layouts.app')
+
+@section('title', 'Team Time Tracking')
+@section('subtitle', 'Monitor team work hours and productivity')
+
+@section('content')
+<div class="space-y-6">
+    
+                          <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="text-sm text-gray-400">
+                                {{ \Carbon\Carbon::parse($log->started_at)->format('d M Y') }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="text-sm text-gray-400">
+                                {{ \Carbon\Carbon::parse($log->started_at)->format('H:i') }} - {{ \Carbon\Carbon::parse($log->stopped_at)->format('H:i') }}
+                            </span>
+                        </td>ters -->
+    <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-white mb-4">Filters</h3>
+        
+        <form method="GET" action="{{ route('team.time-tracking.index') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- Date From -->
+            <div>
+                <label class="block text-sm font-medium text-gray-400 mb-2">Date From</label>
+                <input type="date" 
+                       name="date_from" 
+                       value="{{ $filters['date_from'] }}"
+                       class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <!-- Date To -->
+            <div>
+                <label class="block text-sm font-medium text-gray-400 mb-2">Date To</label>
+                <input type="date" 
+                       name="date_to" 
+                       value="{{ $filters['date_to'] }}"
+                       class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <!-- Project Filter -->
+            <div>
+                <label class="block text-sm font-medium text-gray-400 mb-2">Project</label>
+                <select name="project_id" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500">
+                    <option value="">All Projects</option>
+                    @foreach($projects as $project)
+                        <option value="{{ $project->id }}" {{ ($filters['project_id'] == $project->id) ? 'selected' : '' }}>
+                            {{ $project->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            
+            <!-- Member Filter -->
+            <div>
+                <label class="block text-sm font-medium text-gray-400 mb-2">Team Member</label>
+                <select name="member_id" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500">
+                    <option value="">All Members</option>
+                    @foreach($members as $member)
+                        <option value="{{ $member->id }}" {{ ($filters['member_id'] == $member->id) ? 'selected' : '' }}>
+                            {{ $member->full_name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="md:col-span-4 flex gap-3">
+                <button type="submit" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all">
+                    <i class="fas fa-filter mr-2"></i>Apply Filters
+                </button>
+                <a href="{{ route('team.time-tracking.index') }}" class="px-6 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-semibold transition-all">
+                    <i class="fas fa-redo mr-2"></i>Reset
+                </a>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Metrics Summary -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Total Hours -->
+        <div class="bg-gradient-to-br from-blue-600/20 to-blue-700/10 border border-blue-500/30 rounded-xl p-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                    <i class="fas fa-clock text-2xl text-blue-400"></i>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-400">Total Hours</p>
+                    <p class="text-2xl font-bold text-white">{{ $metrics['total_hours'] }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Total Sessions -->
+        <div class="bg-gradient-to-br from-green-600/20 to-green-700/10 border border-green-500/30 rounded-xl p-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
+                    <i class="fas fa-list text-2xl text-green-400"></i>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-400">Total Sessions</p>
+                    <p class="text-2xl font-bold text-white">{{ $metrics['total_sessions'] }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Active Members -->
+        <div class="bg-gradient-to-br from-purple-600/20 to-purple-700/10 border border-purple-500/30 rounded-xl p-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                    <i class="fas fa-users text-2xl text-purple-400"></i>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-400">Active Members</p>
+                    <p class="text-2xl font-bold text-white">{{ $metrics['active_members'] }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Avg per Member -->
+        <div class="bg-gradient-to-br from-yellow-600/20 to-yellow-700/10 border border-yellow-500/30 rounded-xl p-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-yellow-500/20 flex items-center justify-center">
+                    <i class="fas fa-chart-line text-2xl text-yellow-400"></i>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-400">Avg per Member</p>
+                    <p class="text-2xl font-bold text-white">{{ $metrics['avg_per_member'] }}h</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Team Time Logs Table -->
+    <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden">
+        <div class="p-6 border-b border-gray-700">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-white">Team Time Logs</h3>
+                <button class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-semibold transition-all">
+                    <i class="fas fa-download mr-2"></i>Export
+                </button>
+            </div>
+        </div>
+        
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-700/50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Member</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Project</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Task/Activity</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Duration</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Date</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Time</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-700">
+                    @forelse($timeLogs as $log)
+                    <tr class="hover:bg-gray-700/30 transition-colors">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center">
+                                    <span class="text-sm font-semibold text-blue-400">
+                                        {{ strtoupper(substr($log->user->name, 0, 1)) }}
+                                    </span>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-white">{{ $log->user->name }}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="text-sm text-gray-300">
+                                {{ $log->card->board->project->name ?? 'Unknown Project' }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div>
+                                <p class="text-sm font-medium text-white">{{ $log->card->title ?? 'Unknown Task' }}</p>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            @php
+                                $hours = floor($log->duration_minutes / 60);
+                                $minutes = $log->duration_minutes % 60;
+                            @endphp
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold bg-green-500/20 text-green-400 border border-green-500/30">
+                                <i class="fas fa-clock"></i>
+                                {{ $hours }}h {{ $minutes }}m
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="text-sm text-gray-300">
+                                {{ $log->start_time->format('d M Y') }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="text-sm text-gray-400">
+                                {{ $log->start_time->format('H:i') }} - {{ $log->end_time->format('H:i') }}
+                            </span>
+                        </td>
+                     </tr>
+                    @empty
+                    <tr>
+                        <td colspan="6" class="px-6 py-12 text-center">
+                            <div class="text-gray-400">
+                                <i class="fas fa-inbox text-4xl mb-3"></i>
+                                <p>No time logs found for the selected period</p>
+                            </div>
+                        </td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        
+        @if($timeLogs->hasPages())
+        <div class="p-6 border-t border-gray-700">
+            {{ $timeLogs->links() }}
+        </div>
+        @endif
+    </div>
+</div>
+@endsection

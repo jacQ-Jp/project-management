@@ -1,0 +1,171 @@
+/* Theme Variables */
+:root[data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+}
+
+[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border-color: #cbd5e1;
+}
+
+/* Apply theme colors */
+[data-theme="dark"] body {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+[data-theme="light"] body {
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+[data-theme="dark"] .sidebar {
+    background-color: #1e293b;
+}
+
+[data-theme="light"] .sidebar {
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+}
+
+[data-theme="dark"] .navbar-dark {
+    background-color: #0f172a;
+}
+
+[data-theme="light"] .navbar-dark {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+[data-theme="dark"] .glass-card,
+[data-theme="dark"] .bg-gray-800 {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+[data-theme="light"] .glass-card,
+[data-theme="light"] .bg-gray-800 {
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+}
+
+[data-theme="dark"] .bg-gray-900 {
+    background-color: #0f172a;
+}
+
+[data-theme="light"] .bg-gray-900 {
+    background-color: #f8fafc;
+}
+
+[data-theme="dark"] .border-gray-700 {
+    border-color: #334155;
+}
+
+[data-theme="light"] .border-gray-700 {
+    border-color: #e2e8f0;
+}
+
+[data-theme="dark"] .text-gray-400 {
+    color: #94a3b8;
+}
+
+[data-theme="light"] .text-gray-400 {
+    color: #64748b;
+}
+
+[data-theme="dark"] .text-white {
+    color: #f1f5f9;
+}
+
+[data-theme="light"] .text-white {
+    color: #0f172a;
+}
+
+[data-theme="dark"] .hover\:bg-gray-700:hover {
+    background-color: #334155;
+}
+
+[data-theme="light"] .hover\:bg-gray-700:hover {
+    background-color: #f1f5f9;
+}
+
+/* Smooth transitions */
+body,
+.sidebar,
+.navbar-dark,
+.glass-card,
+.bg-gray-800,
+.bg-gray-900 {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Dropdown fixes - Tidak menutupi konten */
+[x-data] {
+    position: relative;
+}
+
+[x-data] > div[x-show] {
+    position: absolute;
+    top: 100%;
+    z-index: 100;
+}
+
+/* Smooth scrollbar */
+.overflow-y-auto::-webkit-scrollbar {
+    width: 6px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Dropdown overlay fix */
+[x-data] {
+    position: relative;
+}
+
+/* Ensure dropdowns are above other content */
+[x-show] {
+    z-index: 9999 !important;
+}
+
+/* Scrollbar styling for dropdowns */
+.max-h-80::-webkit-scrollbar,
+.max-h-\[32rem\]::-webkit-scrollbar {
+    width: 6px;
+}
+
+.max-h-80::-webkit-scrollbar-track,
+.max-h-\[32rem\]::-webkit-scrollbar-track {
+    background: #1e293b;
+}
+
+.max-h-80::-webkit-scrollbar-thumb,
+.max-h-\[32rem\]::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 3px;
+}
+
+.max-h-80::-webkit-scrollbar-thumb:hover,
+.max-h-\[32rem\]::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}

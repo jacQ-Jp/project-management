@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Force role badges dan logout button selalu visible */
+.role-badge,
+.role-badge *,
+aside button[type="submit"],
+aside button[type="submit"] *,
+aside form,
+aside nav a {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.role-badge {
+    display: inline-flex !important;
+}
+
+aside button[type="submit"],
+aside nav a {
+    display: flex !important;
+}
+
+aside form {
+    display: block !important;
+}
